@@ -2,7 +2,7 @@ import OpenAI from "openai";
 import { validFields } from "../../../common/valid-fields";
 import i18n from "../../../i18n";
 
-const model = "gpt-3.5-turbo";
+const model = "gpt-5.4-mini";
 const firstPrompt =
   "Read the blog post below and suggest 3 questions that a reader will have that are not answered in the article.";
 const secondPrompt =
@@ -34,7 +34,10 @@ const getFaqForContent = async (content, api_key) => {
 
   context.push(
     ...[
-      faqQuestionsCompletion.choices[0].message,
+      {
+        role: "assistant",
+        content: faqQuestionsCompletion.choices[0].message.content,
+      },
       {
         role: "user",
         content: secondPrompt,
